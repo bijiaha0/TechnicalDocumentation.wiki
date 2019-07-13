@@ -1,0 +1,1 @@
+kafka的消息：Topic由分区组成，每个分区运行在不同的Broker上。
