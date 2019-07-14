@@ -80,7 +80,7 @@ public class Solution {
         if(k <= 0){
             return 0;
         }
-        return helper(nums,0,nums.length-1,nums.length-k+1);
+        return helper(nums,0,nums.length-1,nums.length-k);
     }
     public int helper(int[] nums, int l, int r, int k){
         if(l ==r){
