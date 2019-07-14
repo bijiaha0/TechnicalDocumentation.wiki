@@ -55,6 +55,65 @@ HashMap基于hashing原理，我们通过put()和get()方法储存和获取对�
 　当两个不同的键对象的hashcode相同时会发生什么？ 它们会储存在同一个bucket位置的LinkedList中。键对象的equals()方法用来找到键值对。
 ConcurrentHashMap允许多个修改操作并发进行，其关键在于使用了锁分离技术。它使用了多个锁来控制对hash表的不同部分进行的修改。内部使用段(Segment)来表示这些不同的部分，每个段其实就是一个小的hash table，只要多个修改操作发生在不同的段上，它们就可以并发进行。
 
+## 冒泡排序
+public static void bubbleSort(int[] arr) {
+   if (arr == null || arr.length < 2) {
+      return;
+   }
+   for (int end = arr.length - 1; end > 0; end--) {
+      for (int i = 0; i < end; i++) {
+         if (arr[i] > arr[i + 1]) {//如果前一个位置比后一个位置大，则交换位置
+            swap(arr, i, i + 1);
+         }
+      }
+   }
+}
+## 快速排序
+public class Solution {
+    public int kthLargestElement(int k, int[] nums){
+        if(nums == null || nums.length == 0){
+            return 0;
+        }
+        if(k <= 0){
+            return 0;
+        }
+        return helper(nums,0,nums.length-1,nums.length-k+1);
+    }
+    public int helper(int[] nums, int l, int r, int k){
+        if(l ==r){
+            return nums[l];
+        }
+        int position  = partition(nums, l ,r);
+        if(position + 1 == k){
+            return nums[position];
+        }else if(position+1 < k){
+            return helper(nums, position+1 ,r,k);
+        }else {
+            return helper(nums, l ,position-1,k);
+        }
+    }
+    //快排模板
+    public int partition(int[] nums,int l ,int r){
+        //初始化左右指针
+        int left = l,right =r;
+        int pivot = nums[left];
+        //进行partition
+        while(left < right){
+            while (left < right && nums[right] >= pivot){
+                right--;
+            }
+            nums[left] = nums[right];
+            while (left < right && nums[left] <= pivot){
+                left++;
+            }
+            nums[right] = nums[left];
+        }
+        //返还pivot点到数据里面
+        nums[left]= pivot;
+        return left;
+    }
+}
+
 
 
 
