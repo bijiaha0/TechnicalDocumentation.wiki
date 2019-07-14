@@ -35,9 +35,26 @@ Exception又分为可检查（checked）异常和不检查（unchecked）异常�
 
 ## 动态代理
 JDK Proxy和cglib【调用目标不便实现额外接口】
+JDK动态代理：代理类和目标类实现了共同的接口，用到InvocationHandler接口。
+CGLIB动态代理：代理类是目标类的子类，用到MethodInterceptor接口。
+
 
 ## AOP
 AOP通过动态代理机制可以大幅度提高代码的抽象程度和复用度。
+
+## 对比Vector、ArrayList、LinkedList有何区别？
+这三者都是实现集合框架中的List，也就是所谓的有序集合。Vector是Java早起提供的线程安全的动态数组；ArrayList是应用更加广泛的动态数组实现【Vector在扩容时会提高1倍，而ArrayList则是增加50%】；LinkedList顾明思义是Java提供的双向链表，它不需要像上面两种那样调整容量。它也不是线程安全的。
+Vector和ArrayList作为动态数组，其内部元素以数组形式顺序存储的，所以非常适合随机访问的场合。插入和删除往往性能会相对较差。
+而LinkedList进行节点插入、删除却效率很高，但是随机访问性能则要比动态数组慢。
+
+## 考察Java集合框架，我觉得有很多方面需要掌握
+Java集合框架的设计结构，至少要有一个整体印象。
+Java提供的主要容器（集合和Map）类型，了解或掌握对应的数据结构、算法，思考具体技术选择。
+## HashMap的实现原理
+HashMap基于hashing原理，我们通过put()和get()方法储存和获取对象。当我们将键值对传递给put()方法时，它调用键对象的hashCode()方法来计算hashcode，然后找到bucket位置来储存值对象。当获取对象时，通过键对象的equals()方法找到正确的键值对，然后返回值对象。HashMap使用LinkedList来解决碰撞问题，当发生碰撞了，对象将会储存在LinkedList的下一个节点中。 HashMap在每个LinkedList节点中储存键值对对象。
+　当两个不同的键对象的hashcode相同时会发生什么？ 它们会储存在同一个bucket位置的LinkedList中。键对象的equals()方法用来找到键值对。
+ConcurrentHashMap允许多个修改操作并发进行，其关键在于使用了锁分离技术。它使用了多个锁来控制对hash表的不同部分进行的修改。内部使用段(Segment)来表示这些不同的部分，每个段其实就是一个小的hash table，只要多个修改操作发生在不同的段上，它们就可以并发进行。
+
 
 
 
