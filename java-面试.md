@@ -87,9 +87,9 @@ public class Solution {
             return nums[l];
         }
         int position  = partition(nums, l ,r);
-        if(position + 1 == k){
+        if(position == k){
             return nums[position];
-        }else if(position+1 < k){
+        }else if(position < k){
             return helper(nums, position+1 ,r,k);
         }else {
             return helper(nums, l ,position-1,k);
