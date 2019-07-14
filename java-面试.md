@@ -190,7 +190,19 @@ public int binarySearch(int[] nums, int target) {
     }
 ```
 
-
+## 单链表反转-----非递归版本
+```
+public Node reverse(Node head) {
+        Node pre=null,cur=head,next=null;
+        while (cur!=null){
+            next = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = next;
+        }
+        return pre;
+    }
+```
 
 
 
