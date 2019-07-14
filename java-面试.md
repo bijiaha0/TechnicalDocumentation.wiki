@@ -56,6 +56,7 @@ HashMap基于hashing原理，我们通过put()和get()方法储存和获取对�
 ConcurrentHashMap允许多个修改操作并发进行，其关键在于使用了锁分离技术。它使用了多个锁来控制对hash表的不同部分进行的修改。内部使用段(Segment)来表示这些不同的部分，每个段其实就是一个小的hash table，只要多个修改操作发生在不同的段上，它们就可以并发进行。
 
 ## 冒泡排序
+```
 public static void bubbleSort(int[] arr) {
    if (arr == null || arr.length < 2) {
       return;
@@ -68,7 +69,9 @@ public static void bubbleSort(int[] arr) {
       }
    }
 }
+```
 ## 快速排序
+```
 public class Solution {
     public int kthLargestElement(int k, int[] nums){
         if(nums == null || nums.length == 0){
@@ -113,7 +116,7 @@ public class Solution {
         return left;
     }
 }
-
+```
 
 
 
