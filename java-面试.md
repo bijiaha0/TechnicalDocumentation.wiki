@@ -203,7 +203,10 @@ public Node reverse(Node head) {
         return pre;
     }
 ```
+## Redis Cluster
 
+Redis-Cluster采用无中心结构。采用哈希槽的方式来分配16384个槽。
+获取数据：如果存入一个值，按照redis cluster哈希槽的算法；CRC16（'key'）%16384=6782。那么就会把这个key的存储分配到B上，同样，当我连上（A，B，C）任何一个节点想获取'key'时，也会以这样的算法，内部跳转到B节点上获取数据。
 
 
 
