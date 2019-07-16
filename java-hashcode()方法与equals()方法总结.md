@@ -1,4 +1,4 @@
-参考博客地址：https://www.cnblogs.com/skywang12345/p/3324958.html
+
 ## equals()方法的作用
 equals()的作用是 用来判断两个对象是否相等。
 equals()定义在JDK的Object.java中。通过判断两个对象的地址是否相等（即，是否是同一个对象）来区分它们是否相等。
@@ -44,6 +44,76 @@ hashCode() 的作用是获取哈希码，也称为散列码；它实际上是返
 4. 一致性：如果x.equals(y)返回是"true"，只要x和y内容一直不变，不管你重复x.equals(y)多少次，返回都是"true"。
 5. 非空性，x.equals(null)，永远返回是"false"；x.equals(和x不同类型的对象)永远返回是"false"。 
 ```
+
+## Java集合细节：保持compareTo和equals同步
+
+在Java中我们常使用Comparable接口来实现排序，其中compareTo是实现该接口方法。我们知道compareTo返回0表示两个对象相等，返回正数表示大于，返回负数表示小于。同时我们也知道equals也可以判断两个对象是否相等，那么他们两者之间是否存在关联关系呢？
+
+```
+public class Student implements Comparable<Student>{
+    private String id;
+    private String name;
+    private int age;
+
+    public Student(String id,String name,int age){
+        this.id = id;
+        this.name = name;
+        this.age = age;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(obj.getClass() != this.getClass()){
+            return false;
+        }
+
+        Student student = (Student)obj;
+        if(!student.getName().equals(getName())){
+            return false;
+        }
+
+        return true;
+    }
+
+    public int compareTo(Student student) {
+        return this.age - student.age;
+    }
+
+    /** 省略getter、setter方法 */
+}
+
+public static void main(String[] args){
+        List<Student> list = new ArrayList<>();
+        list.add(new Student("1", "chenssy1", 24));
+        list.add(new Student("2", "chenssy1", 26));
+
+        Collections.sort(list);   //排序
+
+        Student student = new Student("2", "chenssy1", 26);
+
+        //检索student在list中的位置
+        int index1 = list.indexOf(student);
+        int index2 = Collections.binarySearch(list, student);
+
+        System.out.println("index1 = " + index1);
+        System.out.println("index2 = " + index2);
+    }
+
+```
+   indexOf和binarySearch的实现机制不同，indexOf是基于equals来实现的只要equals返回TRUE就认为已经找到了相同的元素。而binarySearch是基于compareTo方法的，当compareTo返回0 时就认为已经找到了该元素。
+
+   对于compareTo和equals两个方法我们可以总结为：compareTo是判断元素在排序中的位置是否相等，equals是判断元素是否相等，既然一个决定排序位置，一个决定相等，所以我们非常有必要确保当排序位置相同时，其equals也应该相等。
+
+参考博客地址：https://www.cnblogs.com/skywang12345/p/3324958.html
+参考博客地址：http://cmsblogs.com/?p=1242
+
 
 
 
