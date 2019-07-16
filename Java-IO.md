@@ -28,4 +28,53 @@ IO都是同步阻塞模式，所以需要多线程以实现多任务处理。而
 
 在Java 7 引入的NIO 2中，又增添了一种额外的异步IO模式，利用事件和回调，处理Accept、Read等操作。
 
+## Java有几种文件拷贝方式？哪一种最高效？
+1、利用java.io类库，直接为源文件构建一个FileInputStream读取，然后再为目标文件构建一个FileOutputStream，完成写入工作。
+
+2、利用java.nio类库提供的transferTo或transferFrom方法实现。
+
+3、当然，Java标准类库本身已经提供了几种Files.copy的实现。
+对于Copy的效率，这个其实与操作系统和配置等情况相关，总体上来说，NIO transferTo/From的方式可能更快，因为它更能利用现代操作系统底层机制，避免不必要拷贝和上下文切换。
+
+## 拷贝实现机制分析
+首先，你需要理解用户态空间和内核态空间，这是操作系统层面的基本概念，操作系统内核、硬件驱动等运行在内核态空间，具有相对高的特权；而用户态空间，则是给普通应用和服务使用。
+当我们使用输入输出流进行读写时，实际上是进行了多次上下文切换，比如应用读取数据时，先在内核态将数据从磁盘读取到内核缓存，再切换到用户态将数据从内核缓存读取到用户缓存。
+所以，这种方式会带来一定的额外开销，可能会降低IO效率。
+
+而基于NIO transferTo的实现方式，在Linux和Unix上，则会使用到零拷贝技术，数据传输并不需要用户态参与，省去了上下文切换的开销和不必要的内存拷贝，进而可能提高应用拷贝性能。注意，transferTo 不仅仅是可以用在文件拷贝中，与其类似的，例如读取磁盘文件，然后进行Socket发送，同样可以享受这种机制带来的性能和扩张性提高。
+
+## Java标准库也提供了文件拷贝方法，那么它是怎么实现的呢？
+```
+public static Path copy(Path source, Path target, CopyOption... options)
+    throws IOException
+
+
+public static long copy(InputStream in, Path target, CopyOption... options)
+    throws IOException
+
+
+public static long copy(Path source, OutputStream out) 
+throws IOException
+
+
+```
+后面两种 copy 实现，能够在方法实现里直接看到使用的是 InputStream.transferTo(),
+而第一种方法：其实不是利用的transferTo，而是本地技术实现的用户态拷贝。
+
+## 如何提高类似拷贝等IO操作的性能，有一些宽泛的原则：
+1、在程序中，使用缓存等机制，合理减少IO次数（在网络通信中，如TCP传输）；
+2、使用transferTo等机制，减少上下文切换和额外IO操作；
+3、尽量减少不必要的转换过程，比如编解码；对象序列化和反序列化，比如操作文本文件或者网络通信，如果不是过程中需要使用文本信息，可以考虑不要将二进制信息转换成字符串，直接传输二进制信息。
+
+
+
+
+
+
+
+
+
+
+
+
 
