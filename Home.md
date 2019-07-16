@@ -1,1 +1,1 @@
-Welcome to the JiShuZaHui wiki!
+技术博客！！！
