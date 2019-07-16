@@ -21,6 +21,11 @@ IO 不仅仅是对文件的操作，网络编程中，比如Socket通信，都�
 4、Selector 是NIO实现多路复用的基础，它提供了一种高效的机制，可以检测到注册在Selector上的多个Channel中，是否有Channel处于就绪状态，进而实现了单线程对多Channel的高效管理。
 5、Chartset 提供了Unicode字符串定义，NIO也提供了相应的编解码器等。
 ## NIO 提供的高性能数据操作方式是基于什么原理，如何使用？
+1、首先，通过Selector.open()创建一个Selector，作为类似调度员的角色。
+2、然后，创建一个ServerSocketChannel，并且向Selector注册，通过指定SelectionKey.OP_ACCEPT，告诉调度员，它关注的是新的连接请求。
+3、Selector阻塞在select操作，当有Channel发生接入请求，就会被唤醒。
+IO都是同步阻塞模式，所以需要多线程以实现多任务处理。而NIO则是利用了单线程轮询事件的机制，通过高效地定位就绪的Channel，来决定做什么，仅仅select阶段是阻塞的，可以有效避免大量客户端连接时，频繁线程切换带来的问题，应用的拓展能力有了非常大的提高。
 
+在Java 7 引入的NIO 2中，又增添了一种额外的异步IO模式，利用事件和回调，处理Accept、Read等操作。
 
 
