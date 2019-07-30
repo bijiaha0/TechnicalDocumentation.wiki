@@ -111,6 +111,7 @@ docker container rm 89
 ## 列出所有的containerId
 docker container ls -aq
 docker rm $(docker container ls -aq)
+docker rm $(docker container ls -f "status=exited" -q)
 ```
 ## 编译c
 ```
