@@ -105,6 +105,7 @@ sudo gpasswd -a vagrant docker
 sudo service docker restart
 docker pull hello-world
 docker run hello-world
+docker run -d hello-world   #后台执行
 docker build -t hello-world .
 docker container ls -a
 docker container rm 89
