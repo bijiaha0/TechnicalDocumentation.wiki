@@ -106,6 +106,8 @@ sudo service docker restart
 docker pull hello-world
 docker run hello-world
 docker build -t hello-world .
+docker container ls -a
+docker container rm 89
 ```
 ## 编译c
 ```
