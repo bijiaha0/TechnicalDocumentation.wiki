@@ -123,6 +123,9 @@ exit
 container---> image
 docker container commit container_name image_name
 docker image build
+docker exec -it 11a767d3a588 ip a
+
+
 ```
 ## 编译c
 ```
