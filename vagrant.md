@@ -146,4 +146,16 @@ RUN yum update && yum install -y vim \ python-dev
 WORKDIR /test  # 如果没有会自动创建test目录
 WORKDIR demo
 RUN pwd        # 输出结果应该是/test/demo
+
+ADD and COPY
+ADD hello /
+ADD test.tar.gz / #添加到根目录并解压
+WORKDIR /root
+ADD hello test/   #/root/test/hello
+
+WORKDIR /root
+COPY hello test/   #
+大部分情况，COPY优先于ADD！ADD除了COPY还有额外功能（解压）！
+添加远程文件/目录请使用curl或者wget！
+
 ```
