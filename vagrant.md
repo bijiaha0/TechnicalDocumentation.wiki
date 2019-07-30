@@ -111,4 +111,5 @@ docker run hello-world
 sudo yum install gcc
 sudo yum install glibc
 sudo yum install glibc-static
+gcc -static hello.c -o hello
 ```
