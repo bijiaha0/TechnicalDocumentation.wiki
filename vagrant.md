@@ -103,4 +103,6 @@ sudo docker image ls
 sudo groupadd docker
 sudo gpasswd -a vagrant docker
 sudo service docker restart
+docker pull hello-world
+docker run hello-world
 ```
