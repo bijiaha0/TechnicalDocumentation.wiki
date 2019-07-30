@@ -106,3 +106,9 @@ sudo service docker restart
 docker pull hello-world
 docker run hello-world
 ```
+## 编译c
+```
+sudo yum install gcc
+sudo yum install glibc
+sudo yum install glibc-star atic
+```
