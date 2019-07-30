@@ -161,4 +161,8 @@ COPY hello test/   #
 ENV
 ENV MYSQL_VAESION 5.6 #设置常量
 RUN apt-get install -y mysql-server="${MYSQL_VAESION}" && rm -rf /var/lib/apt/lists/*  #引用常量
+
+RUN:执行命令并创建新的Image Layer
+CMD:设置容器启动后默认执行的命令和参数
+ENTRYPOINT:设置容器启动时运行的命令
 ```
