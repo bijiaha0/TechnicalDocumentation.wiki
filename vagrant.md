@@ -39,7 +39,7 @@ sudo docker run hello-world
 
 ```
 
-## Vagrantfile文件
+## Vagrantfile文件【自动安装docker】
 ```
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
