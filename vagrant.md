@@ -1,3 +1,4 @@
+```
 mkdir centos7
 vagrant --help
 cd centos7
@@ -10,3 +11,4 @@ exit
 vagrant states
 vagrant halt
 vagrant destroy
+```
