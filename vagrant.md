@@ -175,4 +175,9 @@ Exec格式
 RUN ["apt-get", "install", "-y", "vim"]
 CMD ["/bin/echo", "hello docker"]
 ENTRYPOINT ["/bin/echo", "hello docker"]
+
+CMD
+容器启动时默认执行的命令
+如果docker run 指定了其他命令，CMD命令被忽略
+如果定义了多个CMD，只有最后一个会执行
 ```
