@@ -130,3 +130,11 @@ sudo yum install glibc
 sudo yum install glibc-static
 gcc -static hello.c -o hello
 ```
+
+## DockerFile
+```
+FROM scratch # 制作base image
+FROM centos  # 使用base image
+FROM ubuntu:14.04
+
+```
