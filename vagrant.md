@@ -100,4 +100,7 @@ rm -rf get-docker.sh
 ```
 sudo docker image ls
 
+sudo groupadd docker
+sudo gpasswd -a vagrant docker
+
 ```
