@@ -113,6 +113,12 @@ docker container ls -aq
 docker rm $(docker container ls -aq)
 ## 把退出的容器删掉
 docker rm $(docker container ls -f "status=exited" -q)
+
+docker image ls
+## 开启交互式
+docker run -it centos
+## 退出
+exit
 ```
 ## 编译c
 ```
