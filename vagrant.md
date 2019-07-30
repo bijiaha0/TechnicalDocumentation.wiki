@@ -158,4 +158,7 @@ COPY hello test/   #
 大部分情况，COPY优先于ADD！ADD除了COPY还有额外功能（解压）！
 添加远程文件/目录请使用curl或者wget！
 
+ENV
+ENV MYSQL_VAESION 5.6 #设置常量
+RUN apt-get install -y mysql-server="${MYSQL_VAESION}" && rm -rf /var/lib/apt/lists/*  #引用常量
 ```
