@@ -119,6 +119,9 @@ docker image ls
 docker run -it centos
 ## 退出
 exit
+container---> image
+docker container commit container_name image_name
+docker image build
 ```
 ## 编译c
 ```
