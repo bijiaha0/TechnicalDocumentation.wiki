@@ -110,6 +110,7 @@ docker container ls -a
 docker container rm 89
 ## 列出所有的containerId
 docker container ls -aq
+docker rm $(docker container ls -aq)
 ```
 ## 编译c
 ```
