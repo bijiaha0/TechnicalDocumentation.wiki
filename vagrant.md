@@ -105,6 +105,7 @@ sudo gpasswd -a vagrant docker
 sudo service docker restart
 docker pull hello-world
 docker run hello-world
+docker build -t hello-world .
 ```
 ## 编译c
 ```
