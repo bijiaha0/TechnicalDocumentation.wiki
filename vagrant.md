@@ -137,4 +137,8 @@ FROM scratch # 制作base image
 FROM centos  # 使用base image
 FROM ubuntu:14.04
 
+LABEL maintainer="xiaoquwl@gmail.com"
+LABEL version="1.0"
+LABEL description="This is decription"
+
 ```
