@@ -141,4 +141,9 @@ LABEL maintainer="xiaoquwl@gmail.com"
 LABEL version="1.0"
 LABEL description="This is decription"
 
+RUN yum update && yum install -y vim \ python-dev
+
+WORKDIR /test  # 如果没有会自动创建test目录
+WORKDIR demo
+RUN pwd        # 输出结果应该是/test/demo
 ```
