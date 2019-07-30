@@ -98,5 +98,6 @@ rm -rf get-docker.sh
 
 ## docker 命令
 ```
+sudo docker image ls
 
 ```
