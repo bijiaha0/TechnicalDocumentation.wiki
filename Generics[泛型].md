@@ -56,13 +56,18 @@ Util.<String>combine("hello","world");
 Util.combine("hello","world");
 Util.combine(100,200);
 
-## 范围的限定
+## 规定下界
 public class Box<T extends Number>{
      private T t;
      public void set(T t){this.t = t;}
      public T get(){return t;}
 }
-
+## 规定上界
+public class Box<T super SportCar>{
+    private T t;
+    public void set(T t){this.t = t;}
+    public T get(){return t;}
+}
 
 
 
