@@ -56,6 +56,12 @@ Util.<String>combine("hello","world");
 Util.combine("hello","world");
 Util.combine(100,200);
 
+## 范围的限定
+public class Box<T extends Number>{
+     private T t;
+     public void set(T t){this.t = t;}
+     public T get(){return t;}
+}
 
 
 
