@@ -76,7 +76,7 @@ public static void addNumbers(List<Integer> list){
     }
 }
 
-public static void addNumbers(List<? extend Number> list){
+public static void addNumbers(List<? extends Number> list){
     for(int i=1;i<=10;i++){
          list.add(i);
     }
