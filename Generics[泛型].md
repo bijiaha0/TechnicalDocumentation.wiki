@@ -56,19 +56,31 @@ Util.<String>combine("hello","world");
 Util.combine("hello","world");
 Util.combine(100,200);
 
-## 规定下界
+## 规定上界
 public class Box<T extends Number>{
      private T t;
      public void set(T t){this.t = t;}
      public T get(){return t;}
 }
-## 规定上界
+## 规定下界
 public class Box<T super SportCar>{
     private T t;
     public void set(T t){this.t = t;}
     public T get(){return t;}
 }
 
+## 问好的作用范围是在List上的
+public static void addNumbers(List<Integer> list){
+    for(int i=1;i<=10;i++){
+         list.add(i);
+    }
+}
+
+public static void addNumbers(List<? extend Number> list){
+    for(int i=1;i<=10;i++){
+         list.add(i);
+    }
+}
 
 
 
