@@ -1,0 +1,70 @@
+```
+public class Box{
+    private Integer elem;
+    public void set(Integer a){
+        elem = a;
+    }
+    public Integer get(){
+        return elem;
+    }
+}
+
+public class Box{
+    private String elem;
+    public void set(String a){
+        elem = a;
+    }
+    public String get(){
+        return elem;
+    }
+}
+
+
+public class Box<T>{
+    private T elem;
+    public void set(T a){
+        elem = a;
+    }
+    public T get(){
+        return elem;
+    }
+}
+ 
+Box<String> b = new Box<>();
+b.set("Hello");
+
+
+class Box<T object,K object2,Y object3>{
+    
+
+}
+
+class Person<T> implements Comparable<T>{
+      public int compareTo(T other){
+      }
+}
+
+public class Util{
+    public static <T>boolean combine(T p1,T p2){
+
+    }
+
+}
+
+Util.<String>combine("hello","world");
+
+Util.combine("hello","world");
+Util.combine(100,200);
+
+
+
+
+
+
+
+
+
+
+
+
+```
