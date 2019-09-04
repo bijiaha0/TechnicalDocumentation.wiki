@@ -83,11 +83,9 @@ public static void addNumbers(List<? extends Number> list){
 }
 
 
-
-
-
-
-
+public static void addNumbers(List<Integer> list){}
+public static <T>void addNumbers(List<T> list){}
+public static void addNumbers(List<? entends Number> list){}
 
 
 ```
