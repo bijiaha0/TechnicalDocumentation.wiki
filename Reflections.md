@@ -35,15 +35,15 @@ Field f = clz.getField("x");
 f.getType();         //class
 f.getGenericType();  // int
 
-
-
-
-
-
-
-
-
-
-
+public class Person {
+    String name;
+    List<Person> children;
+    public static void main(String[] args) {
+        for (Field field : Person.class.getDeclaredFields()) {
+            System.out.format("Type: %s%n", field.getType());
+            System.out.format("GenericType: %s%n", field.getGenericType());
+        }
+    }
+}
 
 ```
