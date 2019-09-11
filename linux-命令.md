@@ -8,4 +8,6 @@
 删除 rm -rf /a
 复制 cp -r /files /tmp/
 查看 tail -f /tmp/demo
+压缩 tar czf /tmp/etc-backup.tar.gz /etc
+解包 tar zxvf /tmp/etc-backup.tar.gz /root
 ```
