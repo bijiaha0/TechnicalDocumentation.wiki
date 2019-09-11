@@ -4,6 +4,7 @@
 普通用户切换到root用户 su - root
 长格式显示当前目录下的内容 ls -l .
 显示隐藏文件 ls -a
-创建文件 mkdir ./a.txt
+创建文件 mkdir ./a.txt    mkdir -p /a/b/c
+
 
 ```
