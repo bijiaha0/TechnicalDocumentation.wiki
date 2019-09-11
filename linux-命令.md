@@ -7,5 +7,5 @@
 创建文件 mkdir ./a.txt    mkdir -p /a/b/c
 删除 rm -rf /a
 复制 cp -r /files /tmp/
-
+查看 tail -f /tmp/demo
 ```
