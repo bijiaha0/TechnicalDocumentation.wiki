@@ -5,6 +5,6 @@
 长格式显示当前目录下的内容 ls -l .
 显示隐藏文件 ls -a
 创建文件 mkdir ./a.txt    mkdir -p /a/b/c
-
+删除 rm -rf /a
 
 ```
