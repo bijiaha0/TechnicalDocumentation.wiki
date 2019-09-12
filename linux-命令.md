@@ -61,6 +61,6 @@ useradd user1
 usermod -g group1 user1
 useradd -g group1 user2
 groupdel 删除用户组
-su - user1 root切换到普通用户
+su - user1 切换到普通用户
 
 ```
