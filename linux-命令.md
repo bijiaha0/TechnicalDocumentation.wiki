@@ -62,5 +62,20 @@ usermod -g group1 user1
 useradd -g group1 user2
 groupdel 删除用户组
 su - user1 切换到普通用户
-
 ```
+## 文件类型
+- 普通文件
+d 目录文件
+c 字符特殊文件
+l 符号链接
+f 命名管道
+s 套接字文件
+
+
+
+
+
+
+
+
+
