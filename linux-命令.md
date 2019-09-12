@@ -16,6 +16,13 @@
 四种模式：正常模式(Normal-mode)、插入模式(Insert-mode)、命令模式(Command-mode)、可视模式(Visual-mode)。
 i I o O a A 都可以进入插入模式。
 : 进入命令模式
+保存退出 :w /root/a.txt
+不保存退出 :q!
+在打开vim的同时，临时执行一条linux命令 :!ifconfig
+查找 /xxx 
+查找下一个匹配的字符 n
+替换单个字符 :%s/old/new
+替换全部 :%s/old/new/g
 esc 回到正常模式
 h j k l 光标上下左右的移动
 复制 y
