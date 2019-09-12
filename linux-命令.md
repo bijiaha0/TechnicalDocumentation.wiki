@@ -44,4 +44,22 @@ h j k l 光标上下左右的移动
 移动到某一行的开头 ^
 移动到某一行的结尾 $
 ```
+## 用户管理
+```
+useradd 新建用户
+useradd wilson
+id root
+id wilson
+userdel -r wilson  #删除用户
+passwd wilson
+usermod 修改用户属性
+chage 修改用户属性
 
+groupadd 新建用户组       
+groupadd group1
+useradd user1
+usermod -g group1 user1
+useradd -g group1 user2
+groupdel 删除用户组
+
+```
