@@ -11,3 +11,22 @@
 压缩 tar czf /tmp/etc-backup.tar.gz /etc
 解包 tar zxvf /tmp/etc-backup.tar.gz -C /root
 ```
+## 强大的文本编辑器 vi
+```
+四种模式：正常模式(Normal-mode)、插入模式(Insert-mode)、命令模式(Command-mode)、可视模式(Visual-mode)。
+i I o O a A 都可以进入插入模式。
+: 进入命令模式
+esc 回到正常模式
+h j k l 光标上下左右的移动
+复制 y
+复制一整行 yy 
+多行复制 3yy
+粘贴 p
+复制光标位置到这一行的结尾 y$
+剪切 d
+剪切光标所在的行 dd
+剪切光标到这一行的结尾 d$
+撤销 u
+重做 ctrl+r
+```
+
