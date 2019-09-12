@@ -130,7 +130,15 @@ netstat -ntpl
 ss -ntpl
 
 网络服务管理
+网络服务管理程序分为两种，分别为SysV和systemd
+service network start|stop|restart
+chkconfig -list network
+systemctl list-unit-files NetworkManager.service
+systemctl start|stop|restart NetworkManager
+systemctl enable|disable NetworkManager
 常用网络配置文件
+ifcfg-eth0
+/etc/hosts
 ```
 
 
