@@ -94,7 +94,22 @@ chown 更改属主、属组     chown user1 /test           chown :group1 /test
 echo 123 > afile    将123输出到afile文件里面
 chgrp 可以单独更改属组，不常用
 ```
+## 网络配置
+```
+网络状态查看
+1、net-tools
+ifconfig
+eth0 第一块网卡(网络接口)
 
+2、iproute2
+查看网络情况 mii-tool eth0
+查看网关 route -n #使用 -n参数不解析主机名
+网络配置
+路由命令
+网络故障排除
+网络服务管理
+常用网络配置文件
+```
 
 
 
