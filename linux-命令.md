@@ -91,7 +91,7 @@ wx 修改目录内的文件名
 chmod 修改文件、目录权限  chmod u(user) g(group) o(other) a(all)
 chmod a+r t.txt     chmod 446 afile     chmod user1:group1 afile
 chown 更改属主、属组     chown user1 /test           chown :group1 /test
-
+echo 123 > afile    将123输出到afile文件里面
 chgrp 可以单独更改属组，不常用
 ```
 
