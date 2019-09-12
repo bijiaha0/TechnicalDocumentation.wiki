@@ -124,7 +124,7 @@ traceroute -w 1 www.baidu.com
 mtr
 nslookup www.baidu.com
 
-telnet
+telnet www.baidu.com 80
 tcpdump
 netstat
 ss
