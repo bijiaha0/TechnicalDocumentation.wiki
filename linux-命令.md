@@ -118,7 +118,17 @@ ifdown <接口>
     ip addr add 10.0.0.1/24 dev eth1 ---> ifconfig eth1 10.0.0.1 netmask 255.255.255.0
     ip route add 10.0.0/24 via 192.168.0.1  ----> route add -net 10.0.0.0 netmask 255.255.255.0 gw 192.168.0.1
 路由命令
-网络故障排除
+网络故障排除命令
+ping www.baidu.com
+traceroute -w 1 www.baidu.com
+mtr
+nslookup
+
+telnet
+tcpdump
+netstat
+ss
+
 网络服务管理
 常用网络配置文件
 ```
