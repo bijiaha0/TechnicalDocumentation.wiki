@@ -139,6 +139,13 @@ systemctl enable|disable NetworkManager
 常用网络配置文件
 ifcfg-eth0
 /etc/hosts
+
+hostname
+hostnamectl set-hostname c7.test11
+vim /etc/hosts
+127.0.0.1 c7.test11
+
+
 ```
 
 
