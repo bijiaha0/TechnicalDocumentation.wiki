@@ -104,7 +104,15 @@ eth0 第一块网卡(网络接口)
 2、iproute2
 查看网络情况 mii-tool eth0
 查看网关 route -n #使用 -n参数不解析主机名
-网络配置
+网络配置命令
+ifconfig <接口> <IP地址>[netmask 子网掩码]
+ifup <接口>
+ifdown <接口>
+网关配置命令---> 
+    添加网关 route add default gw <网关ip>
+            route add -host <指定ip> gw<网关ip>
+            route add -net<指定网段> netmask<子网掩码> gw<网关ip>
+
 路由命令
 网络故障排除
 网络服务管理
