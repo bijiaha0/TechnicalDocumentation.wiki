@@ -126,8 +126,8 @@ nslookup www.baidu.com
 
 telnet www.baidu.com 80
 tcpdump
-netstat
-ss
+netstat -ntpl
+ss -ntpl
 
 网络服务管理
 常用网络配置文件
