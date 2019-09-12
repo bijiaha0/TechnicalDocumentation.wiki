@@ -122,7 +122,7 @@ ifdown <接口>
 ping www.baidu.com
 traceroute -w 1 www.baidu.com
 mtr
-nslookup
+nslookup www.baidu.com
 
 telnet
 tcpdump
