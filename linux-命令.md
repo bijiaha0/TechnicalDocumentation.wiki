@@ -231,7 +231,7 @@ yum install epel-release -y
 
 源代码编译安装内核
 安装依赖包  yum install gcc gcc-c++ make ncurses-devel openssl-devel elfutils-libelf-devel
-下载并解压缩内核   https://www.kernel.org
+下载并解压缩内核   https://www.kernel.org(wget)
    tar xvf linux-5.1.10.tar.xz -C /usr/src/kernels
 配置内核编译参数
    cd /usr/src/kernels/linux-5.1.10
