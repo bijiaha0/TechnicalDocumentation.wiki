@@ -225,6 +225,20 @@ rpm 格式内核
 查看内核版本 uname -r
 升级内核版本 yum install kernel-3.10.0
 升级已安装的其他软件包和补丁 yum update
+
+
+
+源代码编译安装内核
+安装依赖包  yum install gcc gcc-c++ make ncurses-devel openssl-devel elfutils-libelf-devel
+下载并解压缩内核   https://www.kernel.org
+   tar xvf linux-5.1.10.tar.xz -C /usr/src/kernels
+配置内核编译参数
+   cd /usr/src/kernels/linux-5.1.10
+   make menuconfig | allyesconfig | allnoconfig
+使用当前系统内核配置
+   cp /boot/config-kernelversion.platform /usr/src/kernels/linux-5.1.10/.config
+
+
 ```
 
 
