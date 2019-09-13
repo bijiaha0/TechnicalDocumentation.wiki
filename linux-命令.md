@@ -219,6 +219,12 @@ yum install gcc gcc-c++   # 报错的话 解决方案
 yum install pcre-devel
 yum install openssl-devel -y
 ```
-
+## 升级内核
+```
+rpm 格式内核
+查看内核版本 uname -r
+升级内核版本 yum install kernel-3.10.0
+升级已安装的其他软件包和补丁 yum update
+```
 
 
