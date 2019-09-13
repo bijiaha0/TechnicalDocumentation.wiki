@@ -205,7 +205,17 @@ wget -O /etc/yum.repos.d/CentOS-Base.repo http://mirrors.aliyun.com/repo/Centos-
 sudo yum makecache
 
 ```
-
+## 其他方式安装
+```
+二进制安装
+源代码编译安装
+wget https://openresty.org/download/openresty-1.15.8.1.tar.gz
+tar -zxf openresty-VERSION.tar.gz
+cd openresty-VERSION/
+./configure --prefix=/usr/local/openresty
+make -j2
+make install
+```
 
 
 
