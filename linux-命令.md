@@ -237,7 +237,11 @@ rpm 格式内核
    make menuconfig | allyesconfig | allnoconfig
 使用当前系统内核配置
    cp /boot/config-kernelversion.platform /usr/src/kernels/linux-5.1.10/.config
-
+查看 CPU   lscpu
+编译 make -j2 all
+安装内核 
+    make modules_install
+    make install
 
 ```
 
