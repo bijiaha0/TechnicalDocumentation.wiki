@@ -182,6 +182,9 @@ rpm 包的问题：1、需要自己解决依赖关系；2、软件包来源不�
 CentOS yum 源  http://mirror.centos.org/centos/7/
 国内镜像 https://opsx.alibaba.com/mirror
 
+yum 配置文件   
+
+wget -O /etc/yum.repos.d/CentOS-Base.repo http://mirrors.aliyun.com/repo/Centos-7.repo
 
 ```
 
