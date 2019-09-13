@@ -315,7 +315,9 @@ HashEntry内部使用volatile的value字段来保证可见性，也利用了不�
 private 就是一个关键字，对变量、方法或者类作用域的一种限制，用于正向编码。
 而反射就是一个逆向工具，便于我们对一个未知的类进行解剖，如果没有反射机制，也就没有Java各类的框架的遍地开花，比如各类数据库驱动类，Spring，Hibernate等等。
 ```
-
+## synchroized的底层原理，字节码层次
+  当声明 synchronized 代码块时，编译而成的字节码将包含 monitorenter 和 monitorexit 指令。
+关于 monitorenter 和 monitorexit 的作用，我们可以抽象地理解为每个锁对象拥有一个锁计数器和一个指向持有该锁的线程的指针。
 
 
 
