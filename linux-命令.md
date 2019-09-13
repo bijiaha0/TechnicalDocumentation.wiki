@@ -243,7 +243,7 @@ yum install epel-release -y
 安装内核 
     make modules_install
     make install
-
+reboot
 ```
 
 
