@@ -144,7 +144,43 @@ hostname
 hostnamectl set-hostname c7.test11
 vim /etc/hosts
 127.0.0.1 c7.test11
+```
+## 软件包管理器
+```
+包管理器是方便软件安装、卸载，解决软件依赖关系的重要工具
+CentOS、RedHat 使用 yum 包管理器，软件安装包格式为 rpm
+Debian、Ubuntu 使用 apt 包管理器，软件安装包格式为 deb
 
+rpm 包格式
+ 
+vim-common-7.7.10-5.el7.x86_64.rpm
+软件名称  软件版本  系统版本  平台
+
+rpm 命令常用参数
+-q 查询软件包
+-i 安装软件包
+-e 卸载软件包
+
+挂载
+mount /dev/sr0 /mnt
+cd mnt
+cd Packages/
+mkdir /root/rpms
+ls vim*
+mkdir /root/rpms
+cp vim-common-7.4.160-5.el7.x86_64.rpm vim-enhanced-7.4.160-5.el7.x86_64.rpm /root/rpms
+cd /root/rpms
+ls
+rpm -qa  # 查询已经安装的软件包
+rpm -qa | more
+rpm -q vim-common
+rpm -i vim-common-7.4.160-5.el7.x86_64.rpm
+rpm -i vim-enhanced-7.4.160-5.el7.x86_64.rpm
+rpm -e vim-enhanced
+
+rpm 包的问题：1、需要自己解决依赖关系；2、软件包来源不可靠。
+CentOS yum 源  http://mirror.centos.org/centos/7/
+国内镜像 https://opsx.alibaba.com/mirror
 
 ```
 
