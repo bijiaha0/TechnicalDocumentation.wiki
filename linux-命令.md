@@ -215,6 +215,9 @@ cd openresty-VERSION/
 ./configure --prefix=/usr/local/openresty
 make -j2
 make install
+yum install gcc gcc-c++   # 报错的话 解决方案
+yum install pcre-devel
+yum install openssl-devel -y
 ```
 
 
