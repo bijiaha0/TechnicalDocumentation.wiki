@@ -7,3 +7,61 @@
 6、内部类可以声明为static的，但此时就不能再使用外部类的非static的成员变量和非static的成员方法；相当于切断了与outer class成员的联系，只能访问outer class中的静态成员或静态方法。 
 7、非static的内部类中的成员不能声明为static的，只有在顶层类或static的内部类中才可声明static成员。 
 ```
+```
+能够访问成员内部类的唯一途径就是通过外部类的对象！ 
+A、从外部类的非静态方法中实例化内部类对象。 
+class Outer { 
+    private int i = 10; 
+    public void makeInner(){ 
+        Inner in = new Inner(); 
+        in.seeOuter(); 
+    } 
+
+    class Inner{ 
+        public void seeOuter(){ 
+            System.out.print(i); 
+        } 
+    } 
+} 
+
+B、从外部类的静态方法中实例化内部类对象。 
+class Outer { 
+    private int i = 10; 
+    class Inner{ 
+        public void seeOuter(){ 
+            System.out.print(i); 
+        } 
+    } 
+
+    public static void main(String[] args) { 
+        Outer out = new Outer(); 
+        Outer.Inner in = out.new Inner(); 
+        //Outer.Inner in = new Outer().new Inner(); 
+        in.seeOuter(); 
+    } 
+} 
+
+C、内部类的this引用。 
+普通的类可以用this引用当前的对象，内部类也是如此。但是假若内部类想引用外部类当前的对象呢？用“外部类名”.this；的形式,如下例的Outer.this。 
+class Outer { 
+    class Inner{ 
+        public void seeOuter(){ 
+            System.out.println(this); 
+            System.out.println(Outer.this); 
+        } 
+    } 
+} 
+
+class Test{ 
+    public static void main(String[] args) { 
+        new Outer().new Inner().seeOuter(); 
+    } 
+} 
+
+D、成员内部类的修饰符。 
+对于普通的类，可用的修饰符有final、abstract、strictfp、public和默认的包访问。 
+但是成员内部类更像一个成员变量和方法。 
+可用的修饰符有：final、abstract、public、private、protected、strictfp和static。 
+一旦用static修饰内部类，它就变成静态内部类了。
+
+```
