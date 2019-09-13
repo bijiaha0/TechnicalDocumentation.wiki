@@ -7,6 +7,7 @@
 6、内部类可以声明为static的，但此时就不能再使用外部类的非static的成员变量和非static的成员方法；相当于切断了与outer class成员的联系，只能访问outer class中的静态成员或静态方法。 
 7、非static的内部类中的成员不能声明为static的，只有在顶层类或static的内部类中才可声明static成员。 
 ```
+## 2、成员内部类
 ```
 能够访问成员内部类的唯一途径就是通过外部类的对象！ 
 A、从外部类的非静态方法中实例化内部类对象。 
@@ -64,4 +65,101 @@ D、成员内部类的修饰符。
 可用的修饰符有：final、abstract、public、private、protected、strictfp和static。 
 一旦用static修饰内部类，它就变成静态内部类了。
 
+```
+## 3、方法内部类
+```
+顾名思义，把类放在方法内。 
+class Outer { 
+    public void doSomething(){ 
+        class Inner{ 
+            public void seeOuter(){} 
+        } 
+    } 
+} 
+A、方法内部类只能在定义该内部类的方法内实例化，不可以在此方法外对其实例化。 
+B、方法内部类对象不能使用该内部类所在方法的非final局部变量。 
+因为方法的局部变量位于栈上，只存在于该方法的生命期内。当一个方法结束，其栈结构被删除，局部变量成为历史。但是该方法结束之后，在方法内创建的内部类对象可能仍然存在于堆中！例如，如果对它的引用被传递到其他某些代码，并存储在一个成员变量内。正因为不能保证局部变量的存活期和方法内部类对象的一样长，所以内部类对象不能使用它们。 
+下面是完整的例子： 
+class Outer { 
+    public void doSomething(){ 
+        final int a =10; 
+        class Inner{ 
+            public void seeOuter(){ 
+                System.out.println(a); 
+            } 
+        } 
+        Inner in = new Inner(); 
+        in.seeOuter(); 
+    } 
+
+    public static void main(String[] args) { 
+        Outer out = new Outer(); 
+        out.doSomething(); 
+    } 
+} 
+
+C、方法内部类的修饰符。 
+与成员内部类不同，方法内部类更像一个局部变量。 
+可以用于修饰方法内部类的只有final和abstract。 
+D、静态方法内的方法内部类。 
+静态方法是没有this引用的，因此在静态方法内的内部类遭受同样的待遇，即：只能访问外部类的静态成员。 
+
+```
+## 4、匿名内部类
+```
+顾名思义，没有名字的内部类。表面上看起来它们似乎有名字，实际那不是它们的名字。 
+A、继承式的匿名内部类。 
+class Car { 
+    public void drive(){ 
+        System.out.println("Driving a car!"); 
+    } 
+} 
+
+class Test{ 
+    public static void main(String[] args) { 
+        Car car = new Car(){ 
+            public void drive(){ 
+                System.out.println("Driving another car!"); 
+            } 
+        }; 
+        car.drive(); 
+    } 
+} 
+结果输出了：Driving another car! Car引用变量不是引用Car对象，而是Car匿名子类的对象。 
+建立匿名内部类的关键点是重写父类的一个或多个方法。再强调一下，是重写父类的方法，而不是创建新的方法。因为用父类的引用不可能调用父类本身没有的方法！创建新的方法是多余的。简言之，参考多态。 
+B、接口式的匿名内部类。 
+interface Vehicle { 
+    public void drive(); 
+} 
+
+class Test{ 
+    public static void main(String[] args) { 
+        Vehicle v = new Vehicle(){ 
+            public void drive(){ 
+                System.out.println("Driving a car!"); 
+            } 
+        }; 
+        v.drive(); 
+    } 
+} 
+上面的代码很怪，好像是在实例化一个接口。事实并非如此，接口式的匿名内部类是实现了一个接口的匿名类。而且只能实现一个接口。 
+C、参数式的匿名内部类。 
+class Bar{ 
+    void doStuff(Foo f){} 
+} 
+
+interface Foo{ 
+    void foo(); 
+} 
+
+class Test{ 
+    static void go(){ 
+        Bar b = new Bar(); 
+        b.doStuff(new Foo(){ 
+            public void foo(){ 
+                System.out.println("foofy"); 
+            } 
+        }); 
+    } 
+}
 ```
