@@ -186,6 +186,11 @@ yum 配置文件
 
 wget -O /etc/yum.repos.d/CentOS-Base.repo http://mirrors.aliyun.com/repo/Centos-7.repo
 
+yum 命令常用选项
+install 安装软件包
+remove 卸载软件包
+list| grouplist 查看软件包
+update 升级软件包
 ```
 
 
