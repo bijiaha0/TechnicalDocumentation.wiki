@@ -223,6 +223,7 @@ yum install openssl-devel -y
 ```
 rpm 格式内核
 查看内核版本 uname -r
+yum install epel-release -y
 升级内核版本 yum install kernel-3.10.0
 升级已安装的其他软件包和补丁 yum update
 
