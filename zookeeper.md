@@ -30,6 +30,8 @@ ZK的意义在于为consumer和provider提供服务地址的发布/订阅服务�
 ```
 ## 分布式锁
 ```
+参见博客
+https://juejin.im/post/5c01532ef265da61362232ed
 
 ```
 ## zk集群的选举
