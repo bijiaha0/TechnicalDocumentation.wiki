@@ -9,6 +9,10 @@ Java 方法栈桢中的局部变量
 Java 虚拟机将堆分为新生代和老年代，并且对不同代采用不同的垃圾回收算法。其中，新生代 分为 Eden 区和两个大小一致的 Survivor 区，并且其中一个 Survivor 区是空的。
 在只针对新生代的 Minor GC 中，Eden 区和非空 Survivor 区的存活对象会被复制到空的 Survivor 区中，当 Survivor 区中的存活对象复制次数超过一定数值时，它将被晋升至老年代。
 因为 Minor GC 只针对新生代进行垃圾回收
+
+垃圾回收有两种类型，Minor GC 和 Full GC。
+Minor GC：对新生代进行回收，不会影响到年老代。因为新生代的 Java 对象大多死亡频繁，所以 Minor GC 非常频繁，一般在这里使用速度快、效率高的算法，使垃圾回收能尽快完成。
+Full GC：也叫 Major GC，对整个堆进行回收，包括新生代和老年代。由于Full GC需要对整个堆进行回收，所以比Minor GC要慢，因此应该尽可能减少Full GC的次数，导致Full GC的原因包括：老年代被写满、永久代（Perm）被写满和System.gc()被显式调用等。
 ```
 ## 垃圾回收算法
 ```
