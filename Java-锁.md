@@ -23,3 +23,12 @@ NewScheduledThreadPool: 周期性执行任务的场景
 当设置allowCoreThreadTimeOut(true)时，线程池中corePoolSize线程空闲时间达到keepAliveTime也将关闭
 
 ```
+## synchronized的锁静态方法和锁普通方法的区别
+
+```
+锁对象不同：Class对象、普通对象
+```
+## synchronized锁静态方法和普通方法后，会产生同步阻塞嘛？
+```
+不会
+```
