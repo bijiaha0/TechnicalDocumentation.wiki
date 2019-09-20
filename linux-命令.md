@@ -98,8 +98,13 @@ chgrp 可以单独更改属组，不常用
 ```
 网络状态查看
 1、net-tools
-ifconfig
-eth0 第一块网卡(网络接口)
+   ifconfig
+            eth0 第一块网卡(网络接口)
+            你的第一个网络接口可能叫做下面的名字
+                eno1 板载网卡
+                ens33 PCI-E网卡
+                enp0s3 无法获取物理信息的 PCI-E 网卡
+                CentOS 7 使用了一致性网络设备命名，以上都不匹配则使用 eth0
 
 2、iproute2
 查看网络情况 mii-tool eth0
