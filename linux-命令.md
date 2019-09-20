@@ -149,14 +149,18 @@ ifdown <接口>
 
 
 网络故障排除命令
-ping www.baidu.com
-traceroute -w 1 www.baidu.com
-mtr
-nslookup www.baidu.com
+ping www.baidu.com    # 检测当前主机和目标主机是否畅通
+traceroute -w 1 www.baidu.com     # 检测当前主机到目标主机的网络状况，追踪服务器的每一跳
+mtr                               # 检测当前主机到目标主机的网络状况
+nslookup www.baidu.com            # 域名解析成ip地址
 
-telnet www.baidu.com 80
-tcpdump
-netstat -ntpl
+telnet www.baidu.com 80           # 检测端口的连接状态  
+yum install telnet -y             # 安装telnet
+
+tcpdump -i any -n port 80         # 细致的分析数据包（网络抓包工具）
+tcpdump -i any -n host 10.0.0.1         # 细致的分析数据包（网络抓包工具）
+tcpdump -i any -n host 10.0.0.1 and port 80      # 细致的分析数据包（网络抓包工具）
+netstat -ntpl                     # 
 ss -ntpl
 
 
