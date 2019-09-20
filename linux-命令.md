@@ -104,6 +104,9 @@ eth0 第一块网卡(网络接口)
 2、iproute2
 查看网络情况 mii-tool eth0
 查看网关 route -n #使用 -n参数不解析主机名
+
+
+
 网络配置命令
 ifconfig <接口> <IP地址>[netmask 子网掩码]
 ifup <接口>
@@ -117,7 +120,13 @@ ifdown <接口>
     ip link set dev eth0 up  ---> ifup eth0
     ip addr add 10.0.0.1/24 dev eth1 ---> ifconfig eth1 10.0.0.1 netmask 255.255.255.0
     ip route add 10.0.0/24 via 192.168.0.1  ----> route add -net 10.0.0.0 netmask 255.255.255.0 gw 192.168.0.1
+
+
+
 路由命令
+
+
+
 网络故障排除命令
 ping www.baidu.com
 traceroute -w 1 www.baidu.com
@@ -129,6 +138,9 @@ tcpdump
 netstat -ntpl
 ss -ntpl
 
+
+
+
 网络服务管理
 网络服务管理程序分为两种，分别为SysV和systemd
 service network start|stop|restart
@@ -136,6 +148,10 @@ chkconfig --list network
 systemctl list-unit-files NetworkManager.service
 systemctl start|stop|restart NetworkManager
 systemctl enable|disable NetworkManager
+
+
+
+
 常用网络配置文件
 ifcfg-eth0
 /etc/hosts
@@ -145,6 +161,8 @@ hostnamectl set-hostname c7.test11
 vim /etc/hosts
 127.0.0.1 c7.test11
 ```
+
+
 ## 软件包管理器
 ```
 包管理器是方便软件安装、卸载，解决软件依赖关系的重要工具
