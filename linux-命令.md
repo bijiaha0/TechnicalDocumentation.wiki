@@ -160,6 +160,7 @@ yum install telnet -y             # 安装telnet
 tcpdump -i any -n port 80         # 细致的分析数据包（网络抓包工具）
 tcpdump -i any -n host 10.0.0.1         # 细致的分析数据包（网络抓包工具）
 tcpdump -i any -n host 10.0.0.1 and port 80      # 细致的分析数据包（网络抓包工具）
+tcpdump -i any -n host 10.0.0.1 and port 80 -w /tmp/files     # 细致的分析数据包（网络抓包工具)
 netstat -ntpl                     # 
 ss -ntpl
 
