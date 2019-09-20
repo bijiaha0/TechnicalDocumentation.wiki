@@ -99,6 +99,7 @@ chgrp 可以单独更改属组，不常用
 网络状态查看
 1、net-tools
    ifconfig
+   /sbin/ifconfig
             eth0 第一块网卡(网络接口)
             你的第一个网络接口可能叫做下面的名字
                 eno1 板载网卡
