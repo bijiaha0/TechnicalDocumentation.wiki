@@ -138,7 +138,9 @@ ifdown <接口>
                        ifconfig eth0 10.211.55.4 netmask 255.255.255.0
     ip link set dev eth0 up  ---> ifup eth0
     ip addr add 10.0.0.1/24 dev eth1 ---> ifconfig eth1 10.0.0.1 netmask 255.255.255.0
-    ip route add 10.0.0/24 via 192.168.0.1  ----> route add -net 10.0.0.0 netmask 255.255.255.0 gw 192.168.0.1
+    ip route add 10.0.0/24 via 192.168.0.1  
+                ----> route add -net 192.168.0.0 netmask 255.255.255.0 gw 192.168.0.1
+                      route add -host 10.0.0.1 gw 10.211.55.1
 
 
 
