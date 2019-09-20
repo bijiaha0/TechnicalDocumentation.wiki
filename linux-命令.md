@@ -108,8 +108,9 @@ chgrp 可以单独更改属组，不常用
                 CentOS 7 使用了一致性网络设备命名，以上都不匹配则使用 eth0
 
 2、iproute2
-查看网络情况 mii-tool eth0
-查看网关 route -n #使用 -n参数不解析主机名
+
+查看网卡物理连接情况 mii-tool eth0
+查看网关 route -n #使用 -n 参数不解析主机名
 
 
 网络接口命名修改
