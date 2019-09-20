@@ -134,7 +134,8 @@ ifdown <接口>
             route add -host <指定ip> gw<网关ip>
             route add -net<指定网段> netmask<子网掩码> gw<网关ip>
 网络命令集合: ip命令
-    ip addr ls   ----> ifconfig
+    ip addr ls   ----> ifconfig eth0 10.211.55.4    
+                       ifconfig eth0 10.211.55.4 netmask 255.255.255.0
     ip link set dev eth0 up  ---> ifup eth0
     ip addr add 10.0.0.1/24 dev eth1 ---> ifconfig eth1 10.0.0.1 netmask 255.255.255.0
     ip route add 10.0.0/24 via 192.168.0.1  ----> route add -net 10.0.0.0 netmask 255.255.255.0 gw 192.168.0.1
