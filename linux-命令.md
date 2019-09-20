@@ -171,6 +171,7 @@ ss -ntpl
 网络服务管理程序分为两种，分别为SysV和systemd
 service network start|stop|restart
 chkconfig --list network
+chkconfig --level 2345 network off
 systemctl list-unit-files NetworkManager.service
 systemctl start|stop|restart NetworkManager
 systemctl enable|disable NetworkManager
