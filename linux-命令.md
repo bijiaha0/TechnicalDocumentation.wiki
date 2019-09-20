@@ -181,6 +181,26 @@ systemctl enable|disable NetworkManager
 
 常用网络配置文件
 ifcfg-eth0
+
+动态配置
+TYPE="Ethernet"
+PROXY_METHOD="none"
+BROWSER_ONLY="no"
+BOOTPROTO="dhcp"
+DEFROUTE="yes"
+IPV4_FAILURE_FATAL="no"
+IPV6_AUTOCONF="yes"
+IPV6_DEFROUTE="yes"
+IPV6_FAILURE_FATAL="no"
+IPV6_ADDR_GET_MODE="stable-privacy"
+NAME="eth0"
+UUID="045d35e8-49bc-4865-b04a-165483951724"
+DEVICE="eth0"
+NOBOOT="yes"
+
+
+静态配置
+
 /etc/hosts
 
 hostname
