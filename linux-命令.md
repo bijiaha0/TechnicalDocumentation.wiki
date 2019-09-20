@@ -291,7 +291,7 @@ sudo yum makecache
 wget https://openresty.org/download/openresty-1.15.8.1.tar.gz
 tar -zxf openresty-VERSION.tar.gz
 cd openresty-VERSION/
-./configure --prefix=/usr/local/openresty
+./Configure --prefix=/usr/local/openresty
 make -j2
 make install
 yum install gcc gcc-c++   # 报错的话 解决方案
