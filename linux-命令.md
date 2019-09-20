@@ -217,7 +217,7 @@ DNS1=114.114.114.114
 
 /etc/hosts
 
-hostname
+hostname c7.test11
 hostnamectl set-hostname c7.test11
 vim /etc/hosts
 127.0.0.1 c7.test11
