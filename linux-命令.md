@@ -111,6 +111,17 @@ chgrp 可以单独更改属组，不常用
 查看网关 route -n #使用 -n参数不解析主机名
 
 
+网络接口命名修改
+    网卡命名规则受biosdevname 和 net.ifnames 两个参数影响
+    编辑 /etc/default/grub 文件，增加 biosdevname=0 net.ifnames=0
+    更新 grub
+         grub2-mkconfig -o /boot/grub2/grub.cfg
+    重启 reboot
+    
+    biosdevname=0 net.ifnames=0   网卡名 eth0
+    biosdevname=0 net.ifnames=1   网卡名 ens33
+    biosdevname=1 net.ifnames=0   网卡名 em1
+
 
 网络配置命令
 ifconfig <接口> <IP地址>[netmask 子网掩码]
